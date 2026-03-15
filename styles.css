@@ -1,0 +1,271 @@
+/*
+  Базовые стили страницы.
+  Здесь задаём шрифты и цветной фон.
+*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  /* Шрифты: заголовки — Clash Display, текст — Space Grotesk */
+  font-family: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #070816;
+
+  /* Цветной современный фон: градиент + лёгкий шум через overlay */
+  background:
+    radial-gradient(circle at 0% 0%, #f97316 0, transparent 45%),
+    radial-gradient(circle at 100% 0%, #6366f1 0, transparent 45%),
+    radial-gradient(circle at 0% 100%, #22c55e 0, transparent 45%),
+    radial-gradient(circle at 100% 100%, #ec4899 0, transparent 45%),
+    linear-gradient(135deg, #020617 0%, #0b1120 50%, #020617 100%);
+  background-attachment: fixed;
+}
+
+/* Ограничиваем ширину контента и задаём отступы */
+.main,
+.header__inner,
+.footer {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Шапка */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  /* Полупрозрачная панель поверх цветного фона */
+  background-color: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.6);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.logo {
+  font-family: "Clash Display", system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e5e7eb;
+}
+
+.nav {
+  display: flex;
+  gap: 16px;
+}
+
+.nav__link {
+  text-decoration: none;
+  color: #cbd5f5;
+  font-size: 14px;
+}
+
+.nav__link:hover {
+  color: #ffffff;
+}
+
+/* Hero блок */
+.hero {
+  padding: 56px 0 28px;
+}
+
+.hero__title {
+  font-family: "Clash Display", system-ui, sans-serif;
+  font-size: clamp(30px, 5vw, 44px);
+  margin: 0 0 10px;
+  color: #f9fafb;
+}
+
+.hero__subtitle {
+  margin: 0;
+  max-width: 560px;
+  color: #e5e7eb;
+}
+
+/* Общие секции — кладём на полупрозрачные карточки */
+.section {
+  padding: 32px 0;
+}
+
+.section__title {
+  font-family: "Clash Display", system-ui, sans-serif;
+  font-size: 24px;
+  margin: 0 0 16px;
+  color: #f9fafb;
+}
+
+.section__text {
+  margin: 0;
+  max-width: 640px;
+  color: #e5e7eb;
+}
+
+/* Сетка портфолио */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+/* Карточка работы */
+.card {
+  /* Полупрозрачная карточка на цветном фоне */
+  background: radial-gradient(circle at top, rgba(248, 250, 252, 0.2), rgba(15, 23, 42, 0.9));
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease,
+    background 0.18s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.8);
+  border-color: #e5e7eb;
+  background: radial-gradient(circle at top, rgba(248, 250, 252, 0.32), rgba(15, 23, 42, 0.95));
+}
+
+.card__image {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 3 / 2;
+}
+
+.card__body {
+  padding: 14px 14px 16px;
+}
+
+.card__title {
+  margin: 0 0 4px;
+  font-size: 16px;
+  color: #f9fafb;
+}
+
+.card__text {
+  margin: 0;
+  font-size: 14px;
+  color: #cbd5f5;
+}
+
+/* Подвал */
+.footer {
+  padding: 16px;
+  border-top: 1px solid rgba(148, 163, 184, 0.5);
+  text-align: center;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* Модальное окно */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;           /* по умолчанию скрыто */
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+/* Класс, который включает модальное окно */
+.modal--open {
+  display: flex;
+}
+
+/* Полупрозрачный фон за модальным окном */
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.7);
+}
+
+/* Само окно */
+.modal__dialog {
+  position: relative;
+  max-width: 960px;
+  width: 100%;
+  margin: 16px;
+  background: radial-gradient(circle at top, rgba(248, 250, 252, 0.92), #0b1120);
+  border-radius: 20px;
+  padding: 16px 16px 18px;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.9);
+  z-index: 1;
+}
+
+/* Кнопка закрытия */
+.modal__close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  border: none;
+  background: transparent;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  color: #e5e7eb;
+}
+
+.modal__close:hover {
+  color: #ffffff;
+}
+
+/* Картинка внутри модального окна */
+.modal__image {
+  width: 100%;
+  max-height: 60vh;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+/* Заголовок и описание проекта */
+.modal__title {
+  margin: 12px 0 6px;
+  font-size: 20px;
+  font-family: "Clash Display", system-ui, sans-serif;
+  color: #f9fafb;
+}
+
+.modal__description {
+  margin: 0;
+  font-size: 14px;
+  color: #e5e7eb;
+}
+
+/* Адаптация для маленьких экранов */
+@media (max-width: 600px) {
+  .header__inner {
+    flex-direction: column;
+    gap: 8px;
+    height: auto;
+    padding: 8px 0 10px;
+  }
+
+  .nav {
+    font-size: 13px;
+  }
+
+  .hero {
+    padding-top: 32px;
+  }
+
+  .modal__dialog {
+    margin: 8px;
+    padding: 12px 12px 14px;
+  }
+}

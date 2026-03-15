@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Портфолио дизайнера</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!--
+    Подключаем необычные шрифты с Google Fonts.
+    Display — для заголовков, Sans — для текста.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&family=Clash+Display:wght@500;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Подключаем стили -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Шапка сайта -->
+  <header class="header">
+    <div class="header__inner">
+      <div class="logo">Имя Дизайнера</div>
+      <nav class="nav">
+        <a href="#portfolio" class="nav__link">Портфолио</a>
+        <a href="#about" class="nav__link">Обо мне</a>
+        <a href="#contacts" class="nav__link">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Главный блок (краткое интро) -->
+  <main class="main">
+    <section class="hero">
+      <div class="hero__content">
+        <!-- Меняем специализацию на графического дизайнера -->
+        <h1 class="hero__title">Графический дизайнер</h1>
+        <p class="hero__subtitle">
+          Создаю яркие постеры, айдентику и визуальные концепты.
+          Ниже — учебные и экспериментальные проекты.
+        </p>
+      </div>
+    </section>
+
+    <!-- Портфолио: сетка с работами -->
+    <section id="portfolio" class="section">
+      <h2 class="section__title">Портфолио</h2>
+
+      <!--
+        Каждая карточка — один проект.
+        data-* атрибуты хранят данные для модального окна.
+      -->
+      <div class="grid">
+        <article class="card"
+          data-title="Мобильное приложение доставки"
+          data-image="https://via.placeholder.com/1000x700?text=Проект+1"
+          data-description="Концепт мобильного приложения доставки еды. Акцент на простоте выбора и чтении меню.">
+          <img
+            src="https://via.placeholder.com/600x400?text=Проект+1"
+            alt="Макет мобильного приложения доставки"
+            class="card__image"
+          >
+          <div class="card__body">
+            <h3 class="card__title">Мобильное приложение доставки</h3>
+            <p class="card__text">UI-концепт, яркий акцентный цвет и большие карточки блюд.</p>
+          </div>
+        </article>
+
+        <article class="card"
+          data-title="Интернет-магазин одежды"
+          data-image="https://via.placeholder.com/1000x700?text=Проект+2"
+          data-description="Главная страница интернет-магазина. Чистая сетка, фокус на карточках товара.">
+          <img
+            src="https://via.placeholder.com/600x400?text=Проект+2"
+            alt="Макет интернет-магазина одежды"
+            class="card__image"
+          >
+          <div class="card__body">
+            <h3 class="card__title">Интернет-магазин одежды</h3>
+            <p class="card__text">Минималистичный взгляд на каталог и карточки товара.</p>
+          </div>
+        </article>
+
+        <article class="card"
+          data-title="Айдентика кафе"
+          data-image="https://via.placeholder.com/1000x700?text=Проект+3"
+          data-description="Логотип, цветовая палитра и постеры для небольшого кафе.">
+          <img
+            src="https://via.placeholder.com/600x400?text=Проект+3"
+            alt="Айдентика кафе"
+            class="card__image"
+          >
+          <div class="card__body">
+            <h3 class="card__title">Айдентика кафе</h3>
+            <p class="card__text">Фирменный стиль для локального бренда.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Блок "Обо мне" -->
+    <section id="about" class="section">
+      <h2 class="section__title">Обо мне</h2>
+      <p class="section__text">
+        Я начинающий графический дизайнер. Люблю экспериментировать с цветом, формами и типографикой.
+        Этот сайт — учебный проект, где я собираю свои работы и пробую разные стили.
+      </p>
+    </section>
+
+    <!-- Блок "Контакты" -->
+    <section id="contacts" class="section">
+      <h2 class="section__title">Контакты</h2>
+      <p class="section__text">
+        Для связи вы можете написать на почту:
+        <a href="mailto:designer@example.com">designer@example.com</a>
+        или в Telegram: @nickname.
+      </p>
+    </section>
+  </main>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <p class="footer__text">&copy; 2026 Имя Дизайнера. Учебное портфолио.</p>
+  </footer>
+
+  <!--
+    Модальное окно для просмотра работы.
+    Скрыто по умолчанию, показывается JavaScript-ом.
+  -->
+  <div class="modal" id="projectModal" aria-hidden="true">
+    <div class="modal__backdrop" data-modal-close></div>
+
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" type="button" data-modal-close>&times;</button>
+
+      <img id="modalImage" class="modal__image" src="" alt="">
+      <h2 id="modalTitle" class="modal__title"></h2>
+      <p id="modalDescription" class="modal__description"></p>
+    </div>
+  </div>
+
+  <!-- Подключаем скрипт -->
+  <script src="script.js"></script>
+</body>
+</html>

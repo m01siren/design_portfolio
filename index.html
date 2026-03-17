@@ -5,10 +5,7 @@
   <title>Портфолио дизайнера</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <!--
-    Подключаем необычные шрифты с Google Fonts.
-    Display — для заголовков, Sans — для текста.
-  -->
+  <!-- Подключаем шрифты для заголовков и текста -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -32,11 +29,11 @@
     </div>
   </header>
 
-  <!-- Главный блок (краткое интро) -->
+  <!-- Основное содержимое страницы -->
   <main class="main">
+    <!-- Краткое интро -->
     <section class="hero">
       <div class="hero__content">
-        <!-- Меняем специализацию на графического дизайнера -->
         <h1 class="hero__title">Графический дизайнер</h1>
         <p class="hero__subtitle">
           Создаю яркие постеры, айдентику и визуальные концепты.
@@ -45,17 +42,30 @@
       </div>
     </section>
 
-    <!-- Портфолио: сетка с работами -->
+    <!-- Портфолио: фильтры + галерея -->
     <section id="portfolio" class="section">
       <h2 class="section__title">Портфолио</h2>
 
       <!--
-        Каждая карточка — один проект.
-        data-* атрибуты хранят данные для модального окна.
+        Кнопки-фильтры.
+        data-filter="all" показывает все карточки.
+      -->
+      <div class="filters">
+        <button class="filter-btn filter-btn--active" data-filter="all">Все</button>
+        <button class="filter-btn" data-filter="ui">UI</button>
+        <button class="filter-btn" data-filter="branding">Branding</button>
+        <button class="filter-btn" data-filter="illustration">Illustration</button>
+      </div>
+
+      <!--
+        Галерея работ.
+        data-category используется для фильтрации JS-ом.
       -->
       <div class="grid">
         <article class="card"
+          data-category="ui"
           data-title="Мобильное приложение доставки"
+          data-images="https://via.placeholder.com/1000x700?text=Проект+1+-+1, https://via.placeholder.com/1000x700?text=Проект+1+-+2, https://via.placeholder.com/1000x700?text=Проект+1+-+3"
           data-image="https://via.placeholder.com/1000x700?text=Проект+1"
           data-description="Концепт мобильного приложения доставки еды. Акцент на простоте выбора и чтении меню.">
           <img
@@ -70,7 +80,9 @@
         </article>
 
         <article class="card"
+          data-category="ui"
           data-title="Интернет-магазин одежды"
+          data-images="https://via.placeholder.com/1000x700?text=Проект+2+-+1, https://via.placeholder.com/1000x700?text=Проект+2+-+2"
           data-image="https://via.placeholder.com/1000x700?text=Проект+2"
           data-description="Главная страница интернет-магазина. Чистая сетка, фокус на карточках товара.">
           <img
@@ -85,7 +97,9 @@
         </article>
 
         <article class="card"
+          data-category="branding"
           data-title="Айдентика кафе"
+          data-images="https://via.placeholder.com/1000x700?text=Проект+3+-+1, https://via.placeholder.com/1000x700?text=Проект+3+-+2, https://via.placeholder.com/1000x700?text=Проект+3+-+3"
           data-image="https://via.placeholder.com/1000x700?text=Проект+3"
           data-description="Логотип, цветовая палитра и постеры для небольшого кафе.">
           <img
@@ -98,6 +112,23 @@
             <p class="card__text">Фирменный стиль для локального бренда.</p>
           </div>
         </article>
+
+        <article class="card"
+          data-category="illustration"
+          data-title="Серия постеров"
+          data-images="https://via.placeholder.com/1000x700?text=Проект+4+-+1, https://via.placeholder.com/1000x700?text=Проект+4+-+2"
+          data-image="https://via.placeholder.com/1000x700?text=Проект+4"
+          data-description="Чёрно-белые постеры с акцентом на форме и композиции.">
+          <img
+            src="https://via.placeholder.com/600x400?text=Проект+4"
+            alt="Серия постеров"
+            class="card__image"
+          >
+          <div class="card__body">
+            <h3 class="card__title">Серия постеров</h3>
+            <p class="card__text">Графические иллюстрации в минималистичном стиле.</p>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -105,7 +136,7 @@
     <section id="about" class="section">
       <h2 class="section__title">Обо мне</h2>
       <p class="section__text">
-        Я начинающий графический дизайнер. Люблю экспериментировать с цветом, формами и типографикой.
+        Я начинающий графический дизайнер. Люблю экспериментировать с формой и типографикой.
         Этот сайт — учебный проект, где я собираю свои работы и пробую разные стили.
       </p>
     </section>
@@ -126,17 +157,24 @@
     <p class="footer__text">&copy; 2026 Имя Дизайнера. Учебное портфолио.</p>
   </footer>
 
-  <!--
-    Модальное окно для просмотра работы.
-    Скрыто по умолчанию, показывается JavaScript-ом.
-  -->
+  <!-- Модальное окно для просмотра работы -->
   <div class="modal" id="projectModal" aria-hidden="true">
     <div class="modal__backdrop" data-modal-close></div>
 
     <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button class="modal__close" type="button" data-modal-close>&times;</button>
 
-      <img id="modalImage" class="modal__image" src="" alt="">
+      <div class="slider" aria-label="Галерея проекта">
+        <button class="slider__arrow slider__arrow--prev" id="sliderPrev" type="button" aria-label="Предыдущее изображение">‹</button>
+
+        <img id="modalImage" class="modal__image" src="" alt="">
+
+        <button class="slider__arrow slider__arrow--next" id="sliderNext" type="button" aria-label="Следующее изображение">›</button>
+
+        <!-- Счётчик уже есть -->
+        <div class="slider__counter" id="sliderCounter"></div>
+      </div>
+
       <h2 id="modalTitle" class="modal__title"></h2>
       <p id="modalDescription" class="modal__description"></p>
     </div>

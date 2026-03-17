@@ -1,6 +1,6 @@
 /*
-  Базовые стили страницы.
-  Здесь задаём шрифты и цветной фон.
+  Ч/б фон с мягкими пятнами (аэрограф).
+  Светлая тема включается классом: body.theme-light
 */
 *,
 *::before,
@@ -10,21 +10,19 @@
 
 body {
   margin: 0;
-  /* Шрифты: заголовки — Clash Display, текст — Space Grotesk */
   font-family: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #070816;
+  color: #f9fafb;
 
-  /* Цветной современный фон: градиент + лёгкий шум через overlay */
-  background:
-    radial-gradient(circle at 0% 0%, #f97316 0, transparent 45%),
-    radial-gradient(circle at 100% 0%, #6366f1 0, transparent 45%),
-    radial-gradient(circle at 0% 100%, #22c55e 0, transparent 45%),
-    radial-gradient(circle at 100% 100%, #ec4899 0, transparent 45%),
-    linear-gradient(135deg, #020617 0%, #0b1120 50%, #020617 100%);
+  background-color: #050509;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.25) 0, transparent 55%),
+    radial-gradient(circle at 80% 15%, rgba(255, 255, 255, 0.2) 0, transparent 55%),
+    radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.2) 0, transparent 55%),
+    radial-gradient(circle at 85% 75%, rgba(255, 255, 255, 0.3) 0, transparent 55%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.15) 0, transparent 60%);
   background-attachment: fixed;
 }
 
-/* Ограничиваем ширину контента и задаём отступы */
 .main,
 .header__inner,
 .footer {
@@ -38,10 +36,9 @@ body {
   position: sticky;
   top: 0;
   z-index: 10;
-  /* Полупрозрачная панель поверх цветного фона */
-  background-color: rgba(15, 23, 42, 0.82);
+  background-color: rgba(10, 10, 16, 0.9);
   backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.6);
+  border-bottom: 2px solid #ffffff;
 }
 
 .header__inner {
@@ -49,6 +46,7 @@ body {
   align-items: center;
   justify-content: space-between;
   height: 64px;
+  gap: 12px; /* чтобы кнопка темы не прилипала к меню */
 }
 
 .logo {
@@ -56,25 +54,28 @@ body {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #e5e7eb;
+  color: #ffffff;
 }
 
 .nav {
   display: flex;
   gap: 16px;
+  align-items: center;
 }
 
 .nav__link {
   text-decoration: none;
-  color: #cbd5f5;
+  color: #e5e7eb;
   font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 .nav__link:hover {
   color: #ffffff;
 }
 
-/* Hero блок */
+/* Hero */
 .hero {
   padding: 56px 0 28px;
 }
@@ -83,7 +84,9 @@ body {
   font-family: "Clash Display", system-ui, sans-serif;
   font-size: clamp(30px, 5vw, 44px);
   margin: 0 0 10px;
-  color: #f9fafb;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 .hero__subtitle {
@@ -92,7 +95,7 @@ body {
   color: #e5e7eb;
 }
 
-/* Общие секции — кладём на полупрозрачные карточки */
+/* Секции */
 .section {
   padding: 32px 0;
 }
@@ -101,44 +104,88 @@ body {
   font-family: "Clash Display", system-ui, sans-serif;
   font-size: 24px;
   margin: 0 0 16px;
-  color: #f9fafb;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 .section__text {
   margin: 0;
   max-width: 640px;
-  color: #e5e7eb;
+  color: #f9fafb;
 }
 
-/* Сетка портфолио */
+/* Фильтры */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.filter-btn {
+  border: 1px solid #ffffff;
+  background: transparent;
+  color: #ffffff;
+  padding: 6px 14px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.filter-btn:hover {
+  background: #ffffff;
+  color: #050509;
+}
+
+.filter-btn--active {
+  background: #ffffff;
+  color: #050509;
+}
+
+/* Галерея */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 20px;
 }
 
-/* Карточка работы */
 .card {
-  /* Полупрозрачная карточка на цветном фоне */
-  background: radial-gradient(circle at top, rgba(248, 250, 252, 0.2), rgba(15, 23, 42, 0.9));
+  background: #050509;
   border-radius: 18px;
   overflow: hidden;
-  border: 1px solid rgba(148, 163, 184, 0.7);
+  border: 2px solid #ffffff;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   transition:
     transform 0.18s ease,
+    opacity 0.35s ease,
     box-shadow 0.18s ease,
     border-color 0.18s ease,
     background 0.18s ease;
 }
 
+.js .card {
+  /* Стартовое состояние для анимации появления при скролле */
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.js .card.card--visible {
+  /* Конечное состояние */
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .card:hover {
-  transform: translateY(-4px) scale(1.01);
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.8);
-  border-color: #e5e7eb;
-  background: radial-gradient(circle at top, rgba(248, 250, 252, 0.32), rgba(15, 23, 42, 0.95));
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9);
+  border-color: #f9fafb;
+  background: #070712;
 }
 
 .card__image {
@@ -155,90 +202,149 @@ body {
 .card__title {
   margin: 0 0 4px;
   font-size: 16px;
-  color: #f9fafb;
+  color: #ffffff;
 }
 
 .card__text {
   margin: 0;
   font-size: 14px;
-  color: #cbd5f5;
+  color: #e5e7eb;
 }
 
 /* Подвал */
 .footer {
   padding: 16px;
-  border-top: 1px solid rgba(148, 163, 184, 0.5);
+  border-top: 2px solid #ffffff;
   text-align: center;
-  color: #94a3b8;
+  color: #e5e7eb;
   font-size: 12px;
 }
 
-/* Модальное окно */
+/* Модалка */
 .modal {
   position: fixed;
   inset: 0;
-  display: none;           /* по умолчанию скрыто */
+  display: none;
   align-items: center;
   justify-content: center;
   z-index: 50;
 }
 
-/* Класс, который включает модальное окно */
 .modal--open {
   display: flex;
 }
 
-/* Полупрозрачный фон за модальным окном */
 .modal__backdrop {
   position: absolute;
   inset: 0;
-  background-color: rgba(15, 23, 42, 0.7);
+  background-color: rgba(0, 0, 0, 0.8);
 }
 
-/* Само окно */
 .modal__dialog {
   position: relative;
   max-width: 960px;
   width: 100%;
   margin: 16px;
-  background: radial-gradient(circle at top, rgba(248, 250, 252, 0.92), #0b1120);
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(255, 255, 255, 0.25) 0, transparent 55%),
+    radial-gradient(circle at 90% 100%, rgba(255, 255, 255, 0.2) 0, transparent 55%),
+    linear-gradient(135deg, #050509, #0b0b12);
   border-radius: 20px;
   padding: 16px 16px 18px;
-  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.9);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.9);
   z-index: 1;
 }
 
-/* Кнопка закрытия */
 .modal__close {
   position: absolute;
   top: 8px;
   right: 10px;
-  border: none;
-  background: transparent;
-  font-size: 26px;
+  z-index: 3; /* выше стрелок слайдера */
+  border: 2px solid #ffffff;
+  background: #050509;
+  border-radius: 999px;
+  width: 32px;
+  height: 32px;
+  font-size: 20px;
   line-height: 1;
   cursor: pointer;
-  color: #e5e7eb;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .modal__close:hover {
-  color: #ffffff;
+  background: #ffffff;
+  color: #050509;
 }
 
-/* Картинка внутри модального окна */
 .modal__image {
   width: 100%;
   max-height: 60vh;
+  display: block; /* даёт .slider корректную высоту */
   object-fit: cover;
   border-radius: 14px;
 }
 
-/* Заголовок и описание проекта */
+/* ===== Слайдер в модальном окне ===== */
+.slider {
+  position: relative;
+}
+
+.slider__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2; /* выше изображения */
+  border: 2px solid #ffffff;
+  background: rgba(5, 5, 9, 0.55);
+  color: #ffffff;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.slider__arrow:hover {
+  background: #ffffff;
+  color: #050509;
+}
+
+.slider__arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.slider__arrow--prev {
+  left: 10px;
+}
+
+.slider__arrow--next {
+  right: 10px;
+}
+
+.slider__counter {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(5, 5, 9, 0.55);
+  border-radius: 999px;
+  font-size: 12px;
+  color: #ffffff;
+}
+
 .modal__title {
   margin: 12px 0 6px;
   font-size: 20px;
   font-family: "Clash Display", system-ui, sans-serif;
-  color: #f9fafb;
+  color: #ffffff;
 }
 
 .modal__description {
@@ -247,17 +353,173 @@ body {
   color: #e5e7eb;
 }
 
-/* Адаптация для маленьких экранов */
+/* ===================== */
+/* Кнопка переключения темы */
+/* ===================== */
+.theme-toggle {
+  border: 1px solid #ffffff;
+  background: transparent;
+  color: #ffffff;
+  padding: 6px 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.theme-toggle:hover {
+  background: #ffffff;
+  color: #050509;
+}
+
+/* ===================== */
+/* Светлая тема */
+/* ===================== */
+body.theme-light {
+  color: #0b0b12;
+
+  background-color: #f5f5f7;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(0, 0, 0, 0.10) 0, transparent 55%),
+    radial-gradient(circle at 80% 15%, rgba(0, 0, 0, 0.08) 0, transparent 55%),
+    radial-gradient(circle at 20% 80%, rgba(0, 0, 0, 0.08) 0, transparent 55%),
+    radial-gradient(circle at 85% 75%, rgba(0, 0, 0, 0.12) 0, transparent 55%),
+    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.06) 0, transparent 60%);
+}
+
+body.theme-light .header {
+  background-color: rgba(245, 245, 247, 0.9);
+  border-bottom: 2px solid #0b0b12;
+}
+
+body.theme-light .logo,
+body.theme-light .nav__link,
+body.theme-light .hero__title,
+body.theme-light .section__title {
+  color: #0b0b12;
+}
+
+body.theme-light .hero__subtitle,
+body.theme-light .section__text {
+  color: #1f2937;
+}
+
+body.theme-light .filter-btn {
+  border-color: #0b0b12;
+  color: #0b0b12;
+}
+
+body.theme-light .filter-btn:hover {
+  background: #0b0b12;
+  color: #f5f5f7;
+}
+
+body.theme-light .filter-btn--active {
+  background: #0b0b12;
+  color: #f5f5f7;
+}
+
+body.theme-light .card {
+  background: rgba(245, 245, 247, 0.88);
+  border-color: #0b0b12;
+}
+
+body.theme-light .card:hover {
+  background: rgba(245, 245, 247, 1);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+body.theme-light .card__title {
+  color: #0b0b12;
+}
+
+body.theme-light .card__text {
+  color: #1f2937;
+}
+
+body.theme-light .footer {
+  border-top: 2px solid #0b0b12;
+  color: #1f2937;
+}
+
+body.theme-light .modal__dialog {
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(0, 0, 0, 0.10) 0, transparent 55%),
+    radial-gradient(circle at 90% 100%, rgba(0, 0, 0, 0.08) 0, transparent 55%),
+    linear-gradient(135deg, #ffffff, #f5f5f7);
+}
+
+body.theme-light .modal__title,
+body.theme-light .modal__description {
+  color: #0b0b12;
+}
+
+body.theme-light .modal__close {
+  border-color: #0b0b12;
+  background: #f5f5f7;
+  color: #0b0b12;
+}
+
+body.theme-light .modal__close:hover {
+  background: #0b0b12;
+  color: #f5f5f7;
+}
+
+body.theme-light .slider__arrow {
+  border-color: #0b0b12;
+  background: rgba(245, 245, 247, 0.65);
+  color: #0b0b12;
+}
+
+body.theme-light .slider__arrow:hover {
+  background: #0b0b12;
+  color: #f5f5f7;
+}
+
+body.theme-light .slider__counter {
+  border-color: rgba(11, 11, 18, 0.5);
+  background: rgba(245, 245, 247, 0.65);
+  color: #0b0b12;
+}
+
+body.theme-light .theme-toggle {
+  border-color: #0b0b12;
+  color: #0b0b12;
+}
+
+body.theme-light .theme-toggle:hover {
+  background: #0b0b12;
+  color: #f5f5f7;
+}
+
+/* Адаптация */
 @media (max-width: 600px) {
   .header__inner {
     flex-direction: column;
-    gap: 8px;
+    align-items: stretch;
+    gap: 10px;
     height: auto;
     padding: 8px 0 10px;
   }
 
   .nav {
-    font-size: 13px;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .theme-toggle {
+    align-self: flex-start;
   }
 
   .hero {
